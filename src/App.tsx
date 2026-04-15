@@ -5,7 +5,10 @@ function App() {
   const { isDark } = useTheme()
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}>
+    <div
+      className="min-h-screen"
+      style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
+    >
       {/* Header */}
       <header
         className="flex items-center justify-between px-6 py-4 border-b"
@@ -38,9 +41,9 @@ function App() {
           <h2 className="text-xl font-semibold mb-2">How it works</h2>
           <p className="leading-relaxed mb-4" style={{ color: 'var(--color-text-muted)' }}>
             On load the theme is read from your OS{' '}
-            <code style={{ color: 'var(--color-primary)' }}>prefers-color-scheme</code>{' '}
-            preference. The page reacts to OS changes in real time — until you click the
-            toggle above, which locks it for the rest of the session.
+            <code style={{ color: 'var(--color-primary)' }}>prefers-color-scheme</code> preference.
+            The page reacts to OS changes in real time — until you click the toggle above, which
+            locks it for the rest of the session.
           </p>
           <button
             className="px-4 py-2 rounded-lg text-sm font-medium text-white cursor-pointer transition-opacity hover:opacity-80"
@@ -52,7 +55,10 @@ function App() {
 
         {/* Color palette */}
         <div>
-          <h3 className="text-sm font-medium mb-3 uppercase tracking-wider" style={{ color: 'var(--color-text-muted)' }}>
+          <h3
+            className="text-sm font-medium mb-3 uppercase tracking-wider"
+            style={{ color: 'var(--color-text-muted)' }}
+          >
             CSS custom properties
           </h3>
           <div className="grid grid-cols-2 gap-3">
@@ -65,7 +71,10 @@ function App() {
               <div
                 key={token}
                 className="flex items-center gap-3 rounded-xl p-3 border"
-                style={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-border)' }}
+                style={{
+                  backgroundColor: 'var(--color-surface)',
+                  borderColor: 'var(--color-border)',
+                }}
               >
                 <div
                   className="w-8 h-8 rounded-lg shrink-0 border"
