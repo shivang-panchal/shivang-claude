@@ -124,4 +124,30 @@ describe('ThemeProvider', () => {
     act(() => listeners.forEach((cb) => cb({ matches: false })))
     expect(screen.getByTestId('mode').textContent).toBe('dark')
   })
+
+  it('updates theme automatically when OS changes and user has NOT overridden', () => {
+    const listeners: ((e: Partial<MediaQueryListEvent>) => void)[] = []
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: false, // start: light
+      media: '(prefers-color-scheme: dark)',
+      addEventListener: (_: string, cb: (e: Partial<MediaQueryListEvent>) => void) =>
+        listeners.push(cb),
+      removeEventListener: (_: string, cb: (e: Partial<MediaQueryListEvent>) => void) => {
+        const idx = listeners.indexOf(cb)
+        if (idx > -1) listeners.splice(idx, 1)
+      },
+      dispatchEvent: vi.fn(),
+    })
+
+    render(
+      <ThemeProvider>
+        <ThemeConsumer />
+      </ThemeProvider>
+    )
+    expect(screen.getByTestId('mode').textContent).toBe('light')
+
+    // OS switches to dark — no manual override, so it should apply
+    act(() => listeners.forEach((cb) => cb({ matches: true })))
+    expect(screen.getByTestId('mode').textContent).toBe('dark')
+  })
 })
