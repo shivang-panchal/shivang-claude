@@ -1,0 +1,29 @@
+# Dependencies — installed fresh inside Docker by npm ci
+node_modules
+
+# Build output — rebuilt inside Docker
+dist
+
+# Test & coverage files — not needed in production image
+coverage
+src/**/*.test.ts
+src/**/*.test.tsx
+src/test
+
+# Git & CI — not needed inside the image
+.git
+.github
+.gitignore
+.gitattributes
+
+# Local environment files — secrets must never enter the image
+.env
+.env.*
+
+# Editor files
+.vscode
+.idea
+
+# Docs
+*.md
+CICD_PIPELINE_PLAN.md

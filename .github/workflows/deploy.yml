@@ -1,0 +1,64 @@
+name: CD — Build & Publish Docker Image
+
+on:
+  push:
+    branches: [main]           # Triggers on every merge to main
+
+env:
+  IMAGE_NAME: ${{ secrets.DOCKER_USERNAME }}/shivang-claude
+
+jobs:
+  # ── Build & push Docker image to Docker Hub ──────────────────────
+  docker:
+    name: Build & Push Docker Image
+    runs-on: ubuntu-latest
+
+    outputs:
+      image_tag: ${{ steps.meta.outputs.version }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Sets up QEMU so we can build for multiple platforms (amd64 + arm64)
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      # Buildx gives us faster builds with layer caching
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      # Generates tags automatically:
+      #   :latest          → always points to newest build
+      #   :<short-sha>     → e.g. :a1b2c3d  (used for rollback)
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=,format=short
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Cache layers between runs — speeds up rebuilds by 60-80%
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Print published image tags
+        run: |
+          echo "✅ Image published:"
+          echo "${{ steps.meta.outputs.tags }}" | tr ',' '\n' | sed 's/^/  → /'
