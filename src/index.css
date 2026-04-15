@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Enable dark: variants when a .dark class is on any ancestor */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -31,7 +31,9 @@
 }
 
 /* ── Base reset ──────────────────────────────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -41,6 +43,8 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
   min-height: 100svh;
 }
